@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thomas George — Portfolio</title>
+  <meta name="description" content="Thomas George — software projects, resume and contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --card-hover: #1c2129;
+      --border: #30363d;
+      --border-strong: #484f58;
+      --text: #f0f6fc;
+      --text-2: #8b949e;
+      --text-3: #7d8590;
+      --accent: #58a6ff;
+      --accent-ink: #58a6ff;
+      --btn: #0969da;
+      --btn-hover: #1f7ae0;
+      --accent-dim: rgba(56, 139, 253, 0.15);
+      --accent-line: rgba(56, 139, 253, 0.45);
+      --shadow: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 12px 32px -16px rgba(0, 0, 0, 0.6);
+      --shadow-lift: 0 16px 40px -16px rgba(56, 139, 253, 0.3);
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Inter", system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --pad-x: clamp(1.5rem, 5vw, 4.5rem);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Background: soft glow + faint dot grid */
+    body::before {
+      content: "";
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 45% at 85% -5%, rgba(56, 139, 253, 0.14), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 0% 100%, rgba(130, 80, 223, 0.08), transparent 70%);
+      pointer-events: none; z-index: 0;
+    }
+    body::after {
+      content: "";
+      position: fixed; inset: 0;
+      background-image: radial-gradient(rgba(240, 246, 252, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+      pointer-events: none; z-index: 0;
+    }
+    body > * { position: relative; z-index: 1; }
+
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: var(--accent); color: #fff; }
+
+    .label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+
+    /* ---------- Top bar ---------- */
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.5rem var(--pad-x);
+    }
+    .name-tag {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em;
+    }
+    .pulse {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(56, 139, 253, 0.6);
+      animation: pulse 2.4s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(56, 139, 253, 0.55); }
+      70% { box-shadow: 0 0 0 9px rgba(56, 139, 253, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 139, 253, 0); }
+    }
+    .status-line { font-family: var(--mono); font-size: 11px; color: var(--text-3); letter-spacing: 0.06em; }
+
+    /* ---------- Hero ---------- */
+    header.hero {
+      display: grid;
+      grid-template-columns: 1fr minmax(260px, 340px);
+      align-items: end;
+      gap: 3rem;
+      padding: clamp(4rem, 10vw, 7.5rem) var(--pad-x) 3.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero .label { color: var(--accent-ink); margin-bottom: 1.25rem; }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(3rem, 7.5vw, 6rem);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+    }
+    h1 em { font-style: italic; color: var(--accent-ink); }
+    .bio { font-size: 15px; color: var(--text-2); line-height: 1.75; margin-bottom: 1.75rem; }
+
+    .links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .link-btn {
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 9px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      color: var(--text);
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .link-btn:hover { border-color: var(--accent); color: var(--accent-ink); background: var(--surface); }
+    .link-btn.primary { background: var(--btn); color: #fff; border-color: rgba(240, 246, 252, 0.1); }
+    .link-btn.primary:hover { background: var(--btn-hover); border-color: rgba(240, 246, 252, 0.2); color: #fff; }
+
+    /* ---------- Stats ---------- */
+    .stats {
+      display: flex; flex-wrap: wrap; gap: 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(22, 27, 34, 0.6);
+    }
+    .stat {
+      flex: 1; min-width: 140px;
+      padding: 1.4rem var(--pad-x);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-family: var(--serif); font-size: 2.1rem; line-height: 1; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 4.5rem var(--pad-x); border-bottom: 1px solid var(--border); }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap;
+      gap: 1.5rem; margin-bottom: 2rem;
+    }
+    h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; letter-spacing: -0.01em; }
+    h2 em { font-style: italic; color: var(--text-2); }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .filter {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em;
+      padding: 6px 12px; border-radius: 999px;
+      background: transparent; color: var(--text-2);
+      border: 1px solid var(--border);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .filter:hover { border-color: var(--border-strong); color: var(--text); }
+    .filter.active { background: var(--accent-dim); border-color: var(--accent-line); color: var(--accent-ink); }
+
+    /* ---------- Project grid (hairline) ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .card {
+      position: relative;
+      background: var(--surface);
+      padding: 2rem;
+      display: flex; flex-direction: column; gap: 1.1rem;
+      min-height: 330px;
+      transition: background 0.25s, box-shadow 0.25s;
+    }
+    .card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+    a.card:hover { background: var(--card-hover); box-shadow: inset 0 0 0 1px var(--accent-line); }
+    a.card:hover::before { transform: scaleX(1); }
+
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .status {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 3px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .status::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .status.shipped  { color: #3fb950; background: rgba(46, 160, 67, 0.15); border: 1px solid rgba(46, 160, 67, 0.4); }
+    .status.building { color: #d29922; background: rgba(187, 128, 9, 0.15); border: 1px solid rgba(187, 128, 9, 0.4); }
+    .status.soon     { color: var(--text-3); background: var(--bg); border: 1px solid var(--border); }
+
+    .card-title { font-family: var(--serif); font-size: 1.85rem; font-weight: 400; line-height: 1.1; }
+    .card-tagline { color: var(--text-2); font-size: 14px; margin-top: -0.6rem; }
+    .problem {
+      font-size: 13.5px; color: var(--text-2); line-height: 1.7;
+      border-left: 2px solid var(--accent-line); padding-left: 1rem;
+    }
+    .problem strong { display: block; margin-bottom: 4px; font-weight: 400; }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
+    .tag {
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.02em;
+      padding: 3px 8px; border-radius: 5px;
+      color: var(--text-2); background: var(--bg); border: 1px solid var(--border);
+    }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; }
+    .arrow { font-size: 15px; color: var(--text-3); transition: transform 0.25s, color 0.25s; }
+    a.card:hover .arrow { color: var(--accent-ink); transform: translate(3px, -3px); }
+    .card.empty { background: var(--bg); justify-content: center; align-items: center; text-align: center; color: var(--text-3); }
+    .card.empty .card-title { color: var(--text-3); font-style: italic; }
+
+    /* ---------- About ---------- */
+    .about { display: grid; grid-template-columns: minmax(180px, 280px) 1fr; gap: 3rem; }
+    .about p { color: var(--text-2); font-size: 16px; line-height: 1.8; max-width: 640px; margin-bottom: 1.1rem; }
+    .skill-rows { margin-top: 2rem; display: grid; gap: 0; border-top: 1px solid var(--border); max-width: 640px; }
+    .skill-row {
+      display: grid; grid-template-columns: 140px 1fr; gap: 1rem;
+      padding: 0.9rem 0; border-bottom: 1px solid var(--border); font-size: 14px;
+    }
+    .skill-row span:last-child { color: var(--text-2); }
+
+    /* ---------- Contact ---------- */
+    .contact { text-align: center; padding: 6rem var(--pad-x); }
+    .contact h2 { font-size: clamp(2.4rem, 6vw, 4.5rem); margin: 1rem 0 2rem; }
+    .contact .links { justify-content: center; }
+
+    footer {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      padding: 1.75rem var(--pad-x);
+      font-family: var(--mono); font-size: 11px; color: var(--text-3); letter-spacing: 0.06em;
+    }
+
+    /* Fade-in on scroll */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .pulse { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    @media (max-width: 760px) {
+      header.hero, .about { grid-template-columns: 1fr; gap: 2rem; }
+      .status-line { display: none; }
+      .stat { min-width: 50%; border-bottom: 1px solid var(--border); }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="name-tag"><span class="pulse"></span>THOMAS GEORGE</div>
+    <div class="status-line">Open to opportunities</div>
+  </div>
+
+  <header class="hero">
+    <div class="reveal">
+      <div class="label">Portfolio · Software &amp; AI</div>
+      <h1>Building products<br>that make life <em>easier.</em></h1>
+    </div>
+    <div class="reveal">
+      <!-- TODO: rewrite this in your own words -->
+      <p class="bio">Developer working across mobile, backend and applied AI. I take small everyday frustrations and turn them into simple, useful apps.</p>
+      <div class="links">
+        <a class="link-btn primary" href="Resume_2026.pdf" target="_blank" rel="noopener">Resume ↗</a>
+        <!-- TODO: replace YOUR-LINKEDIN with your profile -->
+        <a class="link-btn" href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="link-btn" href="#contact">Contact me</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <section id="work">
+    <div class="section-head">
+      <div>
+        <div class="label" style="margin-bottom: 0.9rem;">01 — Selected work</div>
+        <h2>Things I've <em>built</em></h2>
+      </div>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="about">
+    <div class="about">
+      <div>
+        <div class="label" style="margin-bottom: 0.9rem;">02 — About</div>
+        <h2>A bit <em>about me</em></h2>
+      </div>
+      <div class="reveal">
+        <!-- TODO: write a few sentences about yourself -->
+        <p>I like building things people actually use. Most of my work sits where product thinking meets engineering: figuring out the real problem, then shipping the simplest thing that solves it.</p>
+        <p>Lately I've been focused on putting large language models to work inside practical, everyday apps.</p>
+        <div class="skill-rows">
+          <div class="skill-row"><span class="label">Languages</span><span>TypeScript, Python, JavaScript</span></div>
+          <div class="skill-row"><span class="label">Frontend</span><span>React Native, Expo, React</span></div>
+          <div class="skill-row"><span class="label">Backend</span><span>FastAPI, REST APIs</span></div>
+          <div class="skill-row"><span class="label">AI</span><span>Claude API, prompt design, LLM integration</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="label">03 — Contact</div>
+    <h2>Let's <em>talk.</em></h2>
+    <div class="links">
+      <a class="link-btn primary" href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener">Message on LinkedIn ↗</a>
+      <a class="link-btn" href="Resume_2026.pdf" download="Thomas_George_Resume.pdf">Download resume ↗</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> Thomas George</span>
+    <span>Built by hand · Hosted on GitHub Pages</span>
+  </footer>
+
+  <script>
+    /* ============================================================
+       PROJECTS — add a new object here to add a card.
+       status: "shipped" | "building" | "soon"
+       ============================================================ */
+    const PROJECTS = [
+      {
+        title: "eatEazy",
+        tagline: "Dinner decisions, solved.",
+        status: "building",
+        category: "Mobile",
+        problem: "Deciding what to eat every day is draining. eatEazy takes your constraints once, gives three meal options on demand, and turns your pick into a grocery list, with goals, a food log, meal prep and Google Health workout sync.",
+        tags: ["React Native", "Expo", "FastAPI", "Claude API"],
+        url: "https://github.com/tgeorge71/eatEazy",
+      },
+      {
+        title: "Next project",
+        status: "soon",
+        category: "AI",
+        empty: true,
+      },
+    ];
+
+    const STATUS_LABEL = { shipped: "Shipped", building: "In progress", soon: "Coming soon" };
+
+    const real = PROJECTS.filter(p => !p.empty);
+    const stats = [
+      [real.length, "Projects"],
+      [real.filter(p => p.status === "shipped").length, "Shipped"],
+      [real.filter(p => p.status === "building").length, "In progress"],
+      [new Set(real.flatMap(p => p.tags)).size, "Technologies"],
+    ];
+    document.getElementById("stats").innerHTML = stats
+      .map(([n, l]) => `<div class="stat"><span class="stat-num">${n}</span><span class="label">${l}</span></div>`)
+      .join("");
+
+    const cats = ["All", ...new Set(PROJECTS.map(p => p.category))];
+    const filtersEl = document.getElementById("filters");
+    const gridEl = document.getElementById("grid");
+
+    function card(p, i) {
+      const num = String(i + 1).padStart(2, "0");
+      if (p.empty) {
+        return `<div class="card empty"><span class="label">${num}</span><div class="card-title">${p.title}</div><span class="label">Coming soon</span></div>`;
+      }
+      return `
+        <a class="card" href="${p.url}" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="label">${num} · ${p.category}</span>
+            <span class="status ${p.status}">${STATUS_LABEL[p.status]}</span>
+          </div>
+          <div class="card-title">${p.title}</div>
+          ${p.tagline ? `<div class="card-tagline">${p.tagline}</div>` : ""}
+          <div class="problem"><strong class="label">The problem</strong>${p.problem}</div>
+          <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+          <div class="card-foot"><span class="label">View code</span><span class="arrow">↗</span></div>
+        </a>`;
+    }
+
+    function render(filter) {
+      const list = filter === "All" ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+      gridEl.innerHTML = list.map((p) => card(p, PROJECTS.indexOf(p))).join("");
+      filtersEl.querySelectorAll(".filter").forEach(b => b.classList.toggle("active", b.dataset.f === filter));
+    }
+
+    filtersEl.innerHTML = cats.map(c => `<button class="filter" data-f="${c}">${c}</button>`).join("");
+    filtersEl.addEventListener("click", e => { if (e.target.dataset.f) render(e.target.dataset.f); });
+    render("All");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    }), { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
