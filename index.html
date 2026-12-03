@@ -29,7 +29,8 @@
       <div class="links">
         <a class="link-btn primary" href="Resume_2026.pdf" target="_blank" rel="noopener">Resume ↗</a>
         <a class="link-btn" href="https://www.linkedin.com/in/thomasgeorge10/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="link-btn" href="#contact">Contact me</a>
+        <button class="link-btn" type="button" id="copy-email" title="thomas.georgeofficial@outlook.com">Copy email</button>
+        </div>
       </div>
     </div>
   </header>
@@ -45,37 +46,6 @@
       <div class="filters" id="filters"></div>
     </div>
     <div class="grid" id="grid"></div>
-  </section>
-
-  <section id="about">
-    <div class="about">
-      <div>
-        <div class="label" style="margin-bottom: 0.9rem;">02 — About</div>
-        <h2>A bit <em>about me</em></h2>
-      </div>
-      <div class="reveal">
-        <p>As a Product Manager, I own the strategy, roadmap and backlog for a B2B customer-experience platform used by 3K+ agents and 500K+ customers a year. I prioritize by ROI: an Agentforce AI chatbot that automates 70% of product and order chats, AWS self-service for order status that takes 40K calls a year off the phones, and New Relic monitoring that cut P1 resolution time by 60%.</p>
-        <p>Right now I'm leading a $10M migration to AWS Connect and Salesforce Voice, from business case and platform selection through phased cutover. Before product, I was a data analyst building the SQL and Tableau dashboards leadership used for monthly reviews, and a project manager on cloud migrations. That background means I start with the data and can talk to engineers in their terms.</p>
-        <p>Outside work, I build small apps of my own to stay hands-on with AI.</p>
-        <div class="skill-rows">
-          <div class="skill-row"><span class="label">Product</span><span>Strategy, roadmaps, backlog, ROI prioritization, vendor management</span></div>
-          <div class="skill-row"><span class="label">Platforms</span><span>Salesforce, Agentforce, AWS Connect, New Relic</span></div>
-          <div class="skill-row"><span class="label">Data</span><span>SQL, Tableau, Alteryx, Oracle</span></div>
-          <div class="skill-row"><span class="label">Side projects</span><span>React Native, Expo, FastAPI, Claude API</span></div>
-          <div class="skill-row"><span class="label">Education</span><span>B.S. Computer Engineering, minor in Business, UT San Antonio</span></div>
-          <div class="skill-row"><span class="label">Certifications</span><span>Certified Scrum Product Owner, IBM Machine Learning Professional</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="label">03 — Contact</div>
-    <h2>Let's <em>talk.</em></h2>
-    <div class="links">
-      <a class="link-btn primary" href="https://www.linkedin.com/in/thomasgeorge10/" target="_blank" rel="noopener">Message on LinkedIn ↗</a>
-      <a class="link-btn" href="Resume_2026.pdf" download="Thomas_George_Resume.pdf">Download resume ↗</a>
-    </div>
   </section>
 
   <footer>
@@ -132,6 +102,14 @@
     render("All");
 
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    const EMAIL = "thomas.georgeofficial@outlook.com";
+    document.getElementById("copy-email").addEventListener("click", async e => {
+      const btn = e.currentTarget;
+      try { await navigator.clipboard.writeText(EMAIL); btn.textContent = "Copied ✓"; }
+      catch { btn.textContent = EMAIL; }
+      setTimeout(() => { btn.textContent = "Copy email"; }, 2000);
+    });
 
     const io = new IntersectionObserver(entries => entries.forEach(en => {
       if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
