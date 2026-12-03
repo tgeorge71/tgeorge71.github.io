@@ -212,6 +212,7 @@ a.card:hover::before { transform: scaleX(1); }
 .card-foot { display: flex; justify-content: space-between; align-items: center; }
 .arrow { font-size: 15px; color: var(--text-3); transition: transform 0.25s, color 0.25s; }
 a.card:hover .arrow { color: var(--accent-ink); transform: translateX(4px); }
+.grid-filler { background: var(--surface); }
 .card.empty { background: var(--bg); justify-content: center; align-items: center; text-align: center; color: var(--text-3); }
 .card.empty .card-title { color: var(--text-3); font-style: italic; }
 

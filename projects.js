@@ -5,6 +5,8 @@
    (lowercase, dashes, no spaces). Its page is project.html?id=<slug>.
 
    status: "shipped" | "building" | "soon"
+   Upcoming projects use status "soon" and are counted under "Upcoming".
+   They only need slug, title, status and category; add the rest when ready.
 
    ---- Writing about a project ----
    `sections` is the write-up on the project's page. Each section has:
@@ -67,6 +69,18 @@ const PROJECTS = [
     sections: [],
   },
   {
+    slug: "employee-sick-line",
+    title: "Automated Employee Sick Line",
+    tagline: "Calling in sick, automated.",
+    status: "shipped",
+    category: "Automation",
+    role: "Product Manager",
+    problem: "Every sick call from plant workers was answered by hand, adding up to about 2K hours a year. I launched an automated sick line that handles those calls on its own.",
+    impact: "Serves 5K+ employees · Saves ~2K hours a year",
+    tags: [],
+    sections: [],
+  },
+  {
     slug: "incident-monitoring",
     title: "Real-Time Incident Monitoring",
     tagline: "See the impact, fix it faster.",
@@ -91,10 +105,24 @@ const PROJECTS = [
     sections: [],
   },
   {
-    title: "Next project",
+    slug: "ai-voice-agent",
+    title: "AI Voice Agent",
+    tagline: "A phone agent that answers product questions, tracks shipments and takes orders.",
     status: "soon",
     category: "AI",
-    empty: true,
+    role: "Product Manager",
+    tags: [],
+    sections: [],
+  },
+  {
+    slug: "sms-sick-line",
+    title: "SMS Sick Line",
+    tagline: "Call in sick with a single text.",
+    status: "soon",
+    category: "Automation",
+    role: "Product Manager",
+    tags: [],
+    sections: [],
   },
 ];
 

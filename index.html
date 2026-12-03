@@ -58,10 +58,10 @@
 
     const real = PROJECTS.filter(p => !p.empty);
     const stats = [
-      [real.length, "Projects"],
+      [real.filter(p => p.status !== "soon").length, "Projects"],
       [real.filter(p => p.status === "shipped").length, "Shipped"],
       [real.filter(p => p.status === "building").length, "In progress"],
-      [new Set(real.flatMap(p => p.tags)).size, "Technologies"],
+      [real.filter(p => p.status === "soon").length, "Upcoming"],
     ];
     document.getElementById("stats").innerHTML = stats
       .map(([n, l]) => `<div class="stat"><span class="stat-num">${n}</span><span class="label">${l}</span></div>`)
@@ -84,16 +84,30 @@
           </div>
           <div class="card-title">${p.title}</div>
           ${p.tagline ? `<div class="card-tagline">${p.tagline}</div>` : ""}
-          <div class="problem"><strong class="label">The problem</strong>${p.problem}</div>
+          ${p.problem ? `<div class="problem"><strong class="label">The problem</strong>${p.problem}</div>` : ""}
           ${p.impact ? `<div class="impact"><strong class="label">Impact</strong>${p.impact}</div>` : ""}
-          <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+          <div class="tags">${(p.tags || []).map(t => `<span class="tag">${t}</span>`).join("")}</div>
           <div class="card-foot"><span class="label">Read more</span><span class="arrow">→</span></div>
         </a>`;
     }
 
+    // Fill leftover cells in the last row so the grid reads as one solid panel.
+    function fillLastRow() {
+      gridEl.querySelector(".grid-filler")?.remove();
+      const cols = getComputedStyle(gridEl).gridTemplateColumns.split(" ").length;
+      const left = gridEl.children.length % cols;
+      if (left === 0) return;
+      const filler = document.createElement("div");
+      filler.className = "grid-filler";
+      filler.style.gridColumn = `span ${cols - left}`;
+      gridEl.appendChild(filler);
+    }
+    new ResizeObserver(fillLastRow).observe(gridEl);
+
     function render(filter) {
       const list = filter === "All" ? PROJECTS : PROJECTS.filter(p => p.category === filter);
       gridEl.innerHTML = list.map((p) => card(p, PROJECTS.indexOf(p))).join("");
+      fillLastRow();
       filtersEl.querySelectorAll(".filter").forEach(b => b.classList.toggle("active", b.dataset.f === filter));
     }
 

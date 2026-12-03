@@ -64,14 +64,14 @@
           ${p.tagline ? `<div class="card-tagline">${p.tagline}</div>` : ""}
           <div class="detail-meta">
             ${p.role ? `<span class="label">${p.role}</span>` : ""}
-            <div class="tags" style="margin-top:0">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+            <div class="tags" style="margin-top:0">${(p.tags || []).map(t => `<span class="tag">${t}</span>`).join("")}</div>
             ${p.url ? `<a class="link-btn" href="${p.url}" target="_blank" rel="noopener">View code ↗</a>` : ""}
           </div>
         </header>
 
         <section>
           <div class="glance">
-            <div><span class="label">The problem</span><p>${p.problem}</p></div>
+            ${p.problem ? `<div><span class="label">The problem</span><p>${p.problem}</p></div>` : ""}
             ${p.impact ? `<div><span class="label green">Impact</span><div class="impact-big">${p.impact}</div></div>` : ""}
           </div>
           ${p.cover ? `<div class="cover">${figure(p.cover)}</div>` : ""}
@@ -86,7 +86,9 @@
             </div>` : ""}
         </section>`;
 
-      if (!p.impact) document.querySelector(".glance").style.gridTemplateColumns = "1fr";
+      const glance = document.querySelector(".glance");
+      if (!p.problem && !p.impact) glance.remove();
+      else if (!p.problem || !p.impact) glance.style.gridTemplateColumns = "1fr";
     }
 
     document.getElementById("year").textContent = new Date().getFullYear();
