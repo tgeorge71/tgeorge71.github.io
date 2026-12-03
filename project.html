@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project — Thomas George</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <a class="name-tag" href="index.html">
+      <span class="pulse"></span>
+      <span class="name-main">THOMAS GEORGE</span>
+    </a>
+    <a class="back" href="index.html#work">← All work</a>
+  </div>
+
+  <main id="project"></main>
+
+  <footer>
+    <span>© <span id="year"></span> Thomas George</span>
+    <a class="back" href="index.html#work">← Back to all work</a>
+  </footer>
+
+  <!-- Project content lives in projects.js -->
+  <script src="projects.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get("id");
+    const p = PROJECTS.find(x => x.slug && x.slug === id);
+    const root = document.getElementById("project");
+
+    const paragraphs = text => (text || "")
+      .split(/\n\s*\n/)
+      .map(t => t.trim())
+      .filter(Boolean)
+      .map(t => `<p>${t}</p>`)
+      .join("");
+
+    const figure = (src, caption) => src
+      ? `<figure><img src="${src}" alt="${caption || ""}" loading="lazy" />${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`
+      : "";
+
+    if (!p) {
+      root.innerHTML = `
+        <header class="detail-hero">
+          <h1>Project not found.</h1>
+          <a class="link-btn" href="index.html#work">See all work</a>
+        </header>`;
+    } else {
+      document.title = `${p.title} — Thomas George`;
+      const sections = p.sections || [];
+
+      root.innerHTML = `
+        <header class="detail-hero">
+          <div class="card-top">
+            <span class="label">${p.category}</span>
+            <span class="status ${p.status}">${STATUS_LABEL[p.status]}</span>
+          </div>
+          <h1>${p.title}</h1>
+          ${p.tagline ? `<div class="card-tagline">${p.tagline}</div>` : ""}
+          <div class="detail-meta">
+            ${p.role ? `<span class="label">${p.role}</span>` : ""}
+            <div class="tags" style="margin-top:0">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+            ${p.url ? `<a class="link-btn" href="${p.url}" target="_blank" rel="noopener">View code ↗</a>` : ""}
+          </div>
+        </header>
+
+        <section>
+          <div class="glance">
+            <div><span class="label">The problem</span><p>${p.problem}</p></div>
+            ${p.impact ? `<div><span class="label green">Impact</span><div class="impact-big">${p.impact}</div></div>` : ""}
+          </div>
+          ${p.cover ? `<div class="cover">${figure(p.cover)}</div>` : ""}
+          ${sections.length ? `
+            <div class="writeup">
+              ${sections.map(s => `
+                <div class="writeup-section">
+                  ${s.heading ? `<h2>${s.heading}</h2>` : ""}
+                  ${paragraphs(s.text)}
+                  ${figure(s.image, s.caption)}
+                </div>`).join("")}
+            </div>` : ""}
+        </section>`;
+
+      if (!p.impact) document.querySelector(".glance").style.gridTemplateColumns = "1fr";
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

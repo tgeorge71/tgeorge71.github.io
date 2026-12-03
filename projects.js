@@ -1,0 +1,101 @@
+/* ============================================================
+   PROJECTS — the cards on the home page and each project's own page.
+
+   Add a project: copy one { ... } block and give it a new `slug`
+   (lowercase, dashes, no spaces). Its page is project.html?id=<slug>.
+
+   status: "shipped" | "building" | "soon"
+
+   ---- Writing about a project ----
+   `sections` is the write-up on the project's page. Each section has:
+     heading  — the section title
+     text     — your writing. Leave a blank line between paragraphs.
+     image    — optional, path to a picture (see below)
+     caption  — optional, a line under the picture
+
+   ---- Adding pictures ----
+   1. Put the picture in the images folder, e.g. images/ai-chatbot/flow.png
+   2. Use that path as a section's `image`, or as the project's `cover`
+      (a large picture at the top of the project page).
+   ============================================================ */
+
+const PROJECTS = [
+  {
+    slug: "ai-chatbot",
+    title: "AI Chatbot",
+    tagline: "Agentforce, from 0 to 1.",
+    status: "shipped",
+    category: "AI",
+    role: "Product Manager",
+    problem: "Agents spent their time answering routine product and order-lifecycle chats. I launched an Agentforce AI chatbot from 0 to 1 to handle them.",
+    impact: "70% of chats automated · 10K chats deflected · $35K saved a year",
+    tags: ["Agentforce", "Salesforce", "AI"],
+    // cover: "images/ai-chatbot/cover.png",
+    sections: [
+      // {
+      //   heading: "How it works",
+      //   text: `First paragraph.
+      //
+      //   Second paragraph.`,
+      //   image: "images/ai-chatbot/flow.png",
+      //   caption: "The conversation flow",
+      // },
+    ],
+  },
+  {
+    slug: "order-status-self-service",
+    title: "Order Status Self-Service",
+    tagline: "Answers without the phone call.",
+    status: "shipped",
+    category: "CX",
+    role: "Product Manager",
+    problem: "Order status was a top reason customers called in. I led AWS self-service for it, from discovery to launch.",
+    impact: "40K fewer calls · $50K saved a year",
+    tags: ["AWS", "Self-service"],
+    sections: [],
+  },
+  {
+    slug: "contact-center-migration",
+    title: "Contact Center Migration",
+    tagline: "A $10M move to AWS Connect and Salesforce Voice.",
+    status: "building",
+    category: "Platform",
+    role: "Product Manager",
+    problem: "Telephony costs were too high for a $200M-revenue business. I'm leading the migration from business case and platform selection through phased cutover.",
+    impact: "$120K a year in projected savings",
+    tags: ["AWS Connect", "Salesforce Voice"],
+    sections: [],
+  },
+  {
+    slug: "incident-monitoring",
+    title: "Real-Time Incident Monitoring",
+    tagline: "See the impact, fix it faster.",
+    status: "shipped",
+    category: "Platform",
+    role: "Product Manager",
+    problem: "When P1 incidents hit, the team couldn't see their impact in real time. I led the end-to-end rollout of New Relic monitoring to surface it.",
+    impact: "60% faster P1 resolution (MTTR)",
+    tags: ["New Relic", "Observability"],
+    sections: [],
+  },
+  {
+    slug: "eateazy",
+    title: "eatEazy",
+    tagline: "Dinner decisions, solved.",
+    status: "building",
+    category: "Mobile",
+    role: "Side project",
+    problem: "Deciding what to eat every day is draining. eatEazy takes your constraints once, gives three meal options on demand, and turns your pick into a grocery list, with goals, a food log, meal prep and Google Health workout sync.",
+    tags: ["React Native", "Expo", "FastAPI", "Claude API"],
+    url: "https://github.com/tgeorge71/eatEazy",
+    sections: [],
+  },
+  {
+    title: "Next project",
+    status: "soon",
+    category: "AI",
+    empty: true,
+  },
+];
+
+const STATUS_LABEL = { shipped: "Shipped", building: "In progress", soon: "Coming soon" };
